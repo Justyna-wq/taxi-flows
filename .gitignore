@@ -1,0 +1,5 @@
+spark/
+data/
+volumes/
+out/
+__pycache__/
