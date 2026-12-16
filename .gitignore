@@ -1,5 +1,5 @@
-spark/
 data/
-volumes/
 out/
+volumes/
 __pycache__/
+*.pyc

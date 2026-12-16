@@ -1,0 +1,4 @@
+FROM bd-hadoop:3.4.3
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends python3-numpy python3-pip && rm -rf /var/lib/apt/lists/*     && (pip3 install --no-cache-dir --break-system-packages streamlit || pip3 install --no-cache-dir streamlit)
+USER hadoop

@@ -1,17 +1,13 @@
-# Najczęstsze trasy (NYC Yellow Taxi)
+# NYC Taxi Flows — Analiza najczęstszych tras (Spark + MLlib + Streamlit)
 
-## Opis tematu
-Jako planista miejski chcę wybrać dzielnicę, godziny i rodzaj dni, żeby zobaczyć, między którymi strefami ludzie jeżdżą najczęściej.
+Projekt realizujący przetwarzanie danych NYC Yellow Taxi w architekturze **Medallion (Bronze / Silver / Gold)** na klastrze Apache Spark (1 Master + 2 Workers) z magazynem **MinIO (S3)**, modelem **Spark MLlib (KMeans)** oraz interfejsem **Streamlit**.
 
-Aplikacja liczy przepływy między strefami i pokazuje najczęstsze trasy z liczbą kursów oraz typowym czasem przejazdu. Użytkownik może porównać różne okna godzinowe (np. rano i wieczorem) oraz uruchomić model KMeans (Spark MLlib) grupujący trasy o podobnym 24-godzinnym rozkładzie ruchu i porównać go z prostym podziałem na ruch poranny i wieczorny.
+## Uruchomienie
+1. Start klastra i aplikacji webowej:
 
-## Źródło i licencja danych
-- **Dane:** NYC TLC Trip Record Data — Yellow Taxi 2024 (`yellow_tripdata_2024-01..12.parquet`) oraz słownik stref (`taxi_zone_lookup.csv`).
-- **Źródło:** https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
-- **Licencja:** NYC Open Data Terms of Use (dane publiczne, bez danych osobowych).
+    docker compose -f compose.yml -f compose.app.yml up -d
 
-## Szkic architektury
-- **Wariant docelowy:** aplikacja poza stosem (interfejs webowy) komunikująca się przez HTTP z usługą `api` w Docker Compose (`compose.app.yml`), która waliduje parametry i uruchamia `spark-submit`.
-- **Co liczy Spark:** ETL (RAW → Silver → Gold), parametryzowane agregacje przepływów oraz uczenie/ewaluacja modelu KMeans w MLlib na workerach.
-- **Co liczy Python (poza Sparkiem):** prezentacja niewielkich wyników (tabele, wykresy) zwróconych przez API.
-- **Warstwy w MinIO:** `raw` (surowe pliki) → `silver` (oczyszczone kursy) → `gold` (zagregowane przepływy godzinowe tras pod zapytania i MLlib).
+2. Panele w przeglądarce:
+   - **Streamlit UI:** http://localhost:8501 (wybór parametrów i uruchomienie spark-submit)
+   - **Spark Master UI:** http://localhost:8080
+   - **MinIO Console:** http://localhost:9001
