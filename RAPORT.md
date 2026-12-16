@@ -18,7 +18,7 @@ Jako planista miejski wybieram dzielnicę, zakres godzin i rodzaj dni (dni roboc
 - **VectorAssembler + Normalizer** wyliczają 24-godzinny profil trasy bezpośrednio w silniku JVM Sparka bez narzutu UDF.
 
 ## 3. Wyniki modelu KMeans vs Baseline
-Dla dni roboczych (miesiące 1–3, 7 526 aktywnych tras) model **KMeans (k=4)** porównano z prostym punktem odniesienia (**baseline**: podział na ruch dzienny 6:00–14:59 vs wieczorno-nocny):
+Dla dni roboczych (miesiące 1–3, 7 526 aktywnych tras) model **KMeans (k=4)** porównanłam z prostym punktem odniesienia (**baseline**: podział na ruch dzienny 6:00–14:59 vs wieczorno-nocny):
 
 | Metryka | KMeans (k=4) | Baseline (rano vs wieczór) | Poprawa |
 | :--- | :---: | :---: | :---: |
